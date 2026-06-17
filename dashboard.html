@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBite Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Welcome to FitBite AI 👋</h1>
+
+    <div class="card">
+        <h2>🤖 AI Motivation</h2>
+        <p>Keep going! Every healthy choice brings you closer to your goal.</p>
+    </div>
+
+    <div class="card">
+    <h2>💧 Water Tracker</h2>
+
+    <p>Today's Goal: 8 Glasses</p>
+
+    <h3 id="waterCount">0 Glasses Drank</h3>
+
+    <button onclick="addWater()">+ Add Water</button>
+</div>
+
+<script>
+let water = localStorage.getItem("waterCount") || 0;
+
+document.getElementById("waterCount").innerHTML =
+water + " Glasses Drank";
+
+function addWater() {
+    water++;
+
+    document.getElementById("waterCount").innerHTML =
+    water + " Glasses Drank";
+
+    localStorage.setItem("waterCount", water);
+}
+</script>
+
+<div class="card">
+    <h2>🏃 Today's Activity</h2>
+
+    <p id="todayActivity"></p>
+
+    <button onclick="completeActivity()">
+        Mark Completed
+    </button>
+
+    <span id="tick"></span>
+</div>
+<script>
+const activities = [
+    "Sunday - 10 Min Walk",
+    "Monday - 15 Squats",
+    "Tuesday - 20 Jumping Jacks",
+    "Wednesday - 15 Min Walk",
+    "Thursday - 10 Push-ups",
+    "Friday - 20 Min Cycling",
+    "Saturday - 10 Min Yoga"
+];
+
+const today = new Date().getDay();
+
+document.getElementById("todayActivity").innerHTML = activities[today];
+
+function completeActivity() {
+    document.getElementById("tick").innerHTML = "✅ Completed";
+
+    localStorage.setItem("activityDone", "yes");
+}
+</script>
+
+    <div class="card">
+    <h2>📊 BMI Calculator</h2>
+    <p>Check your BMI anytime.</p>
+
+    <button onclick="window.location.href='bmi.html'">
+        Open BMI Calculator
+    </button>
+</div>
+
+    <div class="card">
+        <h2>🔔 Health Reminders</h2>
+        <ul>
+            <li>Drink Water</li>
+            <li>Take Deep Breaths</li>
+            <li>Eat Healthy Food</li>
+            <li>Sleep on Time</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🥗 Food Scanner</h2>
+        <button onclick="window.location.href='scanner.html'">
+            Scan Food
+        </button>
+    </div>
+
+    <div class="card">
+    <h2>📈 Progress Tracker</h2>
+
+    <button onclick="window.location.href='progress.html'">
+        View Progress
+    </button>
+</div>
+<div class="top-bar">
+    <span class="profile-icon"
+    onclick="window.location.href='profile.html'">
+        👤
+    </span>
+</div>
+
+</div>
+
+</body>
+</html>

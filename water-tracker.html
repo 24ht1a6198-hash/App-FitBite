@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBite Water Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="water-container">
+
+    <h1>💧 Water Tracker</h1>
+
+    <div class="water-card">
+
+        <h2 id="count">0 / 8 Glasses</h2>
+
+        <button onclick="addWater()">+ Add Water</button>
+
+        <button onclick="resetWater()">Reset</button>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+let glasses = 0;
+
+function addWater() {
+    if(glasses < 8){
+        glasses++;
+        document.getElementById("count").innerHTML =
+        glasses + " / 8 Glasses";
+
+        if(glasses === 8){
+            document.getElementById("message").innerHTML =
+            "🎉 Daily Water Goal Completed!";
+        }
+    }
+}
+
+function resetWater() {
+    glasses = 0;
+    document.getElementById("count").innerHTML =
+    "0 / 8 Glasses";
+    document.getElementById("message").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>

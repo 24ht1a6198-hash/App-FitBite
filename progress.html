@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FitBite Progress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>📈 Progress Tracker</h1>
+
+    <div class="card">
+    <h2>💧 Water Progress</h2>
+    <p id="waterProgress">0/8 Glasses</p>
+</div>
+
+<div class="card">
+    <h2>⚖️ Weight Progress</h2>
+
+    <input type="number" id="weightInput" placeholder="Enter Weight (kg)">
+
+    <button onclick="saveWeight()">Save Weight</button>
+
+    <p id="weightDisplay">No weight recorded</p>
+</div>
+
+    <div class="card">
+    <h2>🏃 Fitness Progress</h2>
+
+    <p id="fitnessStatus">Pending ❌</p>
+
+    <p id="pendingTasks">
+        Pending: Complete today's activity
+    </p>
+</div>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+</div>
+
+<div class="card">
+    <h2>🤖 AI Health Tips</h2>
+
+    <p id="healthTip">
+        Click the button to get a health tip.
+    </p>
+
+    <button onclick="showTip()">Get AI Tip</button>
+</div>
+
+<script>
+function showTip() {
+
+    const tips = [
+        "💧 Drink at least 8 glasses of water daily.",
+        "🚶 Walk for 30 minutes every day.",
+        "🥗 Eat more fruits and vegetables.",
+        "😴 Sleep 7-8 hours every night.",
+        "🧘 Take deep breaths to reduce stress.",
+        "🍎 Choose healthy snacks over junk food.",
+        "🏃 Stay active and keep moving.",
+        "💪 Small healthy habits create big results."
+    ];
+
+    let randomTip =
+        tips[Math.floor(Math.random() * tips.length)];
+
+    document.getElementById("healthTip").innerHTML =
+        randomTip;
+}
+</script>
+<script>
+
+
+let waterCount = localStorage.getItem("waterCount") || 0;
+
+document.getElementById("waterProgress").innerHTML =
+waterCount + "/8 Glasses";
+
+
+// Weight Progress
+function saveWeight() {
+    let weight =
+    document.getElementById("weightInput").value;
+
+    localStorage.setItem("currentWeight", weight);
+
+    document.getElementById("weightDisplay").innerHTML =
+    "Current Weight: " + weight + " kg";
+}
+
+let savedWeight =
+localStorage.getItem("currentWeight");
+
+if(savedWeight){
+    document.getElementById("weightDisplay").innerHTML =
+    "Current Weight: " + savedWeight + " kg";
+}
+
+// Fitness Progress
+let activityDone = localStorage.getItem("activityDone");
+
+if(activityDone === "yes") {
+    document.getElementById("fitnessStatus").innerHTML =
+    "Completed ✅";
+
+    document.getElementById("pendingTasks").innerHTML =
+    "No Pending Activities 🎉";
+}
+</script>
+
+</body>
+</html>

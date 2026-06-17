@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBite Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <img src="logo.png.jpeg" class="logo" alt="FitBite Logo">
+
+    <h1>Create Account</h1>
+
+    <form onsubmit="showSuccess(event)">
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="number" placeholder="Height (cm)" required>
+
+        <input type="number" placeholder="Weight (kg)" required>
+
+        <select required>
+            <option value="">Select Goal</option>
+            <option>Weight Loss</option>
+            <option>Weight Gain</option>
+            <option>Maintain Weight</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+</div>
+
+<script>
+function showSuccess(event){
+    event.preventDefault();
+    alert("🎉 Account Created Successfully!");
+    window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

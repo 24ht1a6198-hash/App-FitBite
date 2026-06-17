@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBite Food Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <h1>🍽 Food Scanner</h1>
+
+    <div class="profile-card">
+
+        <input type="file" id="foodImage">
+
+        <br><br>
+
+        <button onclick="scanFood()">Scan Food</button>
+
+        <h3 id="foodName">Food: -</h3>
+        <h3 id="calories">Calories: -</h3>
+
+    </div>
+
+</div>
+
+<script>
+function scanFood() {
+
+    const foods = [
+        {name:"Apple", calories:"95 kcal"},
+        {name:"Banana", calories:"105 kcal"},
+        {name:"Burger", calories:"295 kcal"},
+        {name:"Pizza", calories:"285 kcal"},
+        {name:"Salad", calories:"150 kcal"}
+    ];
+
+    let randomFood = foods[Math.floor(Math.random() * foods.length)];
+
+    document.getElementById("foodName").innerHTML =
+    "Food: " + randomFood.name;
+
+    document.getElementById("calories").innerHTML =
+    "Calories: " + randomFood.calories;
+}
+</script>
+
+</body>
+</html>

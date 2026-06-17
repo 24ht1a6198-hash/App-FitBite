@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBite BMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bmi-container">
+
+    <h1>📊 BMI Calculator</h1>
+
+    <div class="bmi-card">
+
+        <input type="number" id="height" placeholder="Enter Height (cm)">
+
+        <input type="number" id="weight" placeholder="Enter Weight (kg)">
+
+        <button onclick="calculateBMI()">Calculate BMI</button>
+
+        <h2 id="result">BMI: -</h2>
+
+        <p id="status"></p>
+
+    </div>
+
+</div>
+
+<script>
+function calculateBMI() {
+
+    let height = document.getElementById("height").value / 100;
+    let weight = document.getElementById("weight").value;
+
+    let bmi = weight / (height * height);
+
+    bmi = bmi.toFixed(1);
+
+    document.getElementById("result").innerHTML =
+    "BMI: " + bmi;
+
+    let status = "";
+
+    if (bmi < 18.5) {
+        status = "Underweight";
+    } else if (bmi < 25) {
+        status = "Healthy";
+    } else if (bmi < 30) {
+        status = "Overweight";
+    } else {
+        status = "Obese";
+    }
+
+    document.getElementById("status").innerHTML =
+    "Status: " + status;
+}
+</script>
+
+</body>
+</html>
