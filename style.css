@@ -500,3 +500,61 @@ body {
     font-style:italic;
     color:#ffb347;
 }
+
+body{
+    font-family: Arial, sans-serif;
+    background: #111;
+    margin: 0;
+    padding: 20px;
+}
+
+h1{
+    text-align: center;
+    color: orange;
+}
+
+.card{
+    background: #222;
+    color: white;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 500px;
+    border-radius: 15px;
+    border: 2px solid orange;
+    box-shadow: 0 4px 10px rgba(255,165,0,0.4);
+}
+
+h2{
+    color: orange;
+}
+
+button{
+    background: orange;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover{
+    background: #ff8c00;
+}
+
+input{
+    padding: 10px;
+    border: 2px solid orange;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+}
+
+#waterProgress,
+#weightDisplay,
+#fitnessStatus,
+#pendingTasks{
+    color: white;
+    font-weight: bold;
+}

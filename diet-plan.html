@@ -10,49 +10,37 @@
 
 <div class="diet-container">
 
-    <h1>🥗 FitBite Diet Plan</h1>
+    <h1>🥗 Today's Diet Plan</h1>
 
     <div class="diet-card">
-        <h2>🌅 Breakfast</h2>
-        <ul>
-            <li>Oats with Milk</li>
-            <li>Boiled Eggs</li>
-            <li>Banana</li>
-            <li>Fresh Juice</li>
-        </ul>
-    </div>
-
-    <div class="diet-card">
-        <h2>☀️ Lunch</h2>
-        <ul>
-            <li>Brown Rice</li>
-            <li>Grilled Chicken / Paneer</li>
-            <li>Vegetable Salad</li>
-            <li>Curd</li>
-        </ul>
-    </div>
-
-    <div class="diet-card">
-        <h2>🌙 Dinner</h2>
-        <ul>
-            <li>Chapati</li>
-            <li>Vegetable Curry</li>
-            <li>Soup</li>
-            <li>Fruit Bowl</li>
-        </ul>
-    </div>
-
-    <div class="diet-card">
-        <h2>🥜 Healthy Snacks</h2>
-        <ul>
-            <li>Almonds</li>
-            <li>Walnuts</li>
-            <li>Apple</li>
-            <li>Yogurt</li>
-        </ul>
+        <p id="dietPlan"></p>
     </div>
 
 </div>
+
+<script>
+
+const diets = [
+"Sunday 🍎<br>Breakfast: Oats<br>Lunch: Brown Rice & Dal<br>Dinner: Salad",
+
+"Monday 🥗<br>Breakfast: Idli<br>Lunch: Veg Curry & Roti<br>Dinner: Soup",
+
+"Tuesday 🍌<br>Breakfast: Banana Smoothie<br>Lunch: Rice & Chicken<br>Dinner: Fruits",
+
+"Wednesday 🥑<br>Breakfast: Poha<br>Lunch: Dal & Rice<br>Dinner: Vegetable Salad",
+
+"Thursday 🍊<br>Breakfast: Upma<br>Lunch: Chapati & Curry<br>Dinner: Soup",
+
+"Friday 🍇<br>Breakfast: Sprouts<br>Lunch: Rice & Fish<br>Dinner: Fruits",
+
+"Saturday 🥛<br>Breakfast: Milk & Nuts<br>Lunch: Veg Biryani<br>Dinner: Salad"
+];
+
+const today = new Date().getDay();
+
+document.getElementById("dietPlan").innerHTML = diets[today];
+
+</script>
 
 </body>
 </html>

@@ -24,7 +24,8 @@
 
     <h3 id="waterCount">0 Glasses Drank</h3>
 
-    <button onclick="addWater()">+ Add Water</button>
+<button onclick="addWater()">+ Add Water</button>
+    <button onclick="resetWater()">🔄 Refresh Day</button>
 </div>
 
 <script>
@@ -35,6 +36,15 @@ water + " Glasses Drank";
 
 function addWater() {
     water++;
+
+    document.getElementById("waterCount").innerHTML =
+    water + " Glasses Drank";
+
+    localStorage.setItem("waterCount", water);
+}
+
+function resetWater() {
+    water = 0;
 
     document.getElementById("waterCount").innerHTML =
     water + " Glasses Drank";
@@ -95,6 +105,14 @@ function completeActivity() {
         </ul>
     </div>
 
+<div class="card">
+    <h2>🥗 Diet Plan</h2>
+    <p>View today's healthy diet plan.</p>
+    <button onclick="window.location.href='diet-plan.html'">
+        Open Diet Plan
+    </button>
+</div>
+
     <div class="card">
         <h2>🥗 Food Scanner</h2>
         <button onclick="window.location.href='scanner.html'">
@@ -102,12 +120,26 @@ function completeActivity() {
         </button>
     </div>
 
-    <div class="card">
+    
+<div class="card">
     <h2>📈 Progress Tracker</h2>
+    <button onclick="window.location.href='progress.html'">View Progress</button>
+    
+</div>
+<script>
+function addWater() {
+    let water =
+    parseInt(localStorage.getItem("waterCount")) || 0;
 
-    <button onclick="window.location.href='progress.html'">
-        View Progress
-    </button>
+    water++;
+
+    localStorage.setItem("waterCount", water);
+
+    document.getElementById("waterCount").innerHTML =
+    water + " Glasses Drank";
+}
+</script>
+
 </div>
 <div class="top-bar">
     <span class="profile-icon"

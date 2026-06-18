@@ -1,15 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>FitBite Progress</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Tracker</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:fff;
+    padding:20px;
+}
+
+.card{
+    background:#222;
+    color:#fff;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    border-left:5px solid #ff9800;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background-color:#ff9800;
+    color:#000;
+    font-weight:bold;
+}
+button:hover{
+    background-color:#e68a00;
+}
+</style>
 </head>
+
 <body>
 
-<div class="dashboard">
-    <h1>📈 Progress Tracker</h1>
+<h1>📈 Progress Tracker</h1>
 
-    <div class="card">
+<div class="card">
     <h2>💧 Water Progress</h2>
     <p id="waterProgress">0/8 Glasses</p>
 </div>
@@ -17,97 +51,183 @@
 <div class="card">
     <h2>⚖️ Weight Progress</h2>
 
-    <input type="number" id="weightInput" placeholder="Enter Weight (kg)">
+    <input type="number"
+           id="weightInput"
+           placeholder="Enter Weight">
 
-    <button onclick="saveWeight()">Save Weight</button>
-
-    <p id="weightDisplay">No weight recorded</p>
-</div>
-
-    <div class="card">
-    <h2>🏃 Fitness Progress</h2>
-
-    <p id="fitnessStatus">Pending ❌</p>
-
-    <p id="pendingTasks">
-        Pending: Complete today's activity
-    </p>
-</div>
-
-    <button onclick="window.location.href='dashboard.html'">
-        Back to Dashboard
+    <button onclick="saveWeight()">
+        Save Weight
     </button>
+
+    <p id="weightDisplay">
+        Current Weight: Not Set
+    </p>
 </div>
 
 <div class="card">
-    <h2>🤖 AI Health Tips</h2>
+    <h2>🏃 Fitness Progress</h2>
 
-    <p id="healthTip">
-        Click the button to get a health tip.
+    <p id="fitnessStatus">Pending ⏳</p>
+
+    <p id="pendingTasks">
+        1 Activity Pending
     </p>
 
-    <button onclick="showTip()">Get AI Tip</button>
+    <button onclick="markCompleted()">
+        Mark Completed
+    </button>
+
+    <button onclick="resetActivity()">
+        Reset Activity
+    </button>
+
+    <button onclick="fullReset()">
+        Reset All Progress
+    </button>
 </div>
 
 <script>
-function showTip() {
 
-    const tips = [
-        "💧 Drink at least 8 glasses of water daily.",
-        "🚶 Walk for 30 minutes every day.",
-        "🥗 Eat more fruits and vegetables.",
-        "😴 Sleep 7-8 hours every night.",
-        "🧘 Take deep breaths to reduce stress.",
-        "🍎 Choose healthy snacks over junk food.",
-        "🏃 Stay active and keep moving.",
-        "💪 Small healthy habits create big results."
-    ];
-
-    let randomTip =
-        tips[Math.floor(Math.random() * tips.length)];
-
-    document.getElementById("healthTip").innerHTML =
-        randomTip;
-}
-</script>
-<script>
-
-
-let waterCount = localStorage.getItem("waterCount") || 0;
+// WATER PROGRESS
+let waterCount =
+localStorage.getItem("waterCount") || 0;
 
 document.getElementById("waterProgress").innerHTML =
 waterCount + "/8 Glasses";
 
 
-// Weight Progress
-function saveWeight() {
+// WEIGHT PROGRESS
+function saveWeight(){
+
     let weight =
     document.getElementById("weightInput").value;
 
-    localStorage.setItem("currentWeight", weight);
+    localStorage.setItem(
+        "currentWeight",
+        weight
+    );
 
-    document.getElementById("weightDisplay").innerHTML =
-    "Current Weight: " + weight + " kg";
+    document.getElementById(
+        "weightDisplay"
+    ).innerHTML =
+    "Current Weight: " +
+    weight +
+    " kg";
 }
 
 let savedWeight =
-localStorage.getItem("currentWeight");
+localStorage.getItem(
+    "currentWeight"
+);
 
 if(savedWeight){
-    document.getElementById("weightDisplay").innerHTML =
-    "Current Weight: " + savedWeight + " kg";
+
+    document.getElementById(
+        "weightDisplay"
+    ).innerHTML =
+    "Current Weight: " +
+    savedWeight +
+    " kg";
 }
 
-// Fitness Progress
-let activityDone = localStorage.getItem("activityDone");
 
-if(activityDone === "yes") {
-    document.getElementById("fitnessStatus").innerHTML =
+// FITNESS PROGRESS
+function markCompleted(){
+
+    localStorage.setItem(
+        "activityDone",
+        "yes"
+    );
+
+    document.getElementById(
+        "fitnessStatus"
+    ).innerHTML =
     "Completed ✅";
 
-    document.getElementById("pendingTasks").innerHTML =
+    document.getElementById(
+        "pendingTasks"
+    ).innerHTML =
     "No Pending Activities 🎉";
 }
+
+
+function resetActivity(){
+
+    localStorage.removeItem(
+        "activityDone"
+    );
+
+    document.getElementById(
+        "fitnessStatus"
+    ).innerHTML =
+    "Pending ⏳";
+
+    document.getElementById(
+        "pendingTasks"
+    ).innerHTML =
+    "1 Activity Pending";
+}
+
+
+function fullReset(){
+
+    localStorage.removeItem(
+        "waterCount"
+    );
+
+    localStorage.removeItem(
+        "activityDone"
+    );
+
+    localStorage.removeItem(
+        "currentWeight"
+    );
+
+    document.getElementById(
+        "waterProgress"
+    ).innerHTML =
+    "0/8 Glasses";
+
+    document.getElementById(
+        "fitnessStatus"
+    ).innerHTML =
+    "Pending ⏳";
+
+    document.getElementById(
+        "pendingTasks"
+    ).innerHTML =
+    "1 Activity Pending";
+
+    document.getElementById(
+        "weightDisplay"
+    ).innerHTML =
+    "Current Weight: Not Set";
+
+    document.getElementById(
+        "weightInput"
+    ).value = "";
+}
+
+
+// LOAD FITNESS STATUS
+let activityDone =
+localStorage.getItem(
+    "activityDone"
+);
+
+if(activityDone === "yes"){
+
+    document.getElementById(
+        "fitnessStatus"
+    ).innerHTML =
+    "Completed ✅";
+
+    document.getElementById(
+        "pendingTasks"
+    ).innerHTML =
+    "No Pending Activities 🎉";
+}
+
 </script>
 
 </body>
