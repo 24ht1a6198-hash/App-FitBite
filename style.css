@@ -558,3 +558,30 @@ input{
     color: white;
     font-weight: bold;
 }
+.diet-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #1e1e1e; /* Dark box background */
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ff6600; /* Matching your orange theme */
+    max-width: 500px;
+}
+
+.meal-row {
+    display: flex;
+    justify-content: space-between; /* Pushes label left, food right */
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.meal-row strong {
+    color: #ff6600;
+    min-width: 100px; /* Keeps labels aligned */
+}
+
+.meal-row span {
+    text-align: right;
+    margin-left: 20px;
+}

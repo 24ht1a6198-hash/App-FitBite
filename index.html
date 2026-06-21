@@ -17,5 +17,38 @@
         </a>
     </div>
 
+    <h2>FitBite User Form</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="number" id="age" placeholder="Enter Age">
+<input type="text" id="goal" placeholder="Enter Goal">
+
+<button onclick="saveUser()">Save profile</button>
+
+<h2>Saved Users</h2>
+<div id="users"></div>
+
 </body>
+<script src="saveUser.js"></script>
+<script>
+function saveUser() {
+    console.log("BUTTON CLICKED");
+
+    fetch("http://localhost:5000/user", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+           name: document.getElementById("name").value,
+age: document.getElementById("age").value,
+goal: document.getElementById("goal").value  
+        })
+    })
+    .then(res => res.json())
+    .then(data => console.log(data))
+    .catch(err => console.log("ERROR:", err));
+}
+</script>
+
 </html>  

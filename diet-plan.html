@@ -7,39 +7,65 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<h1>Today's Diet Plan</h1>
 
-<div class="diet-container">
+<div class="container">
+    <h2>Select Goal</h2>
+    <select id="goal" onchange="showDietPlan()">
+        <option value="loss">Weight Loss</option>
+        <option value="gain">Weight Gain</option>
+        <option value="maintain">Weight Maintain</option>
+    </select>
 
-    <h1>🥗 Today's Diet Plan</h1>
-
-    <div class="diet-card">
-        <p id="dietPlan"></p>
+    <div id="result-box">
+        <h3 id="today"></h3>
+        <div id="dietPlan"></div>
     </div>
-
 </div>
-
 <script>
+const dietPlans = {
+    loss: {
+        Sunday: { breakfast: "Oats 🥣 + Green Tea 🍵", lunch: "Brown Rice 🍚 + Veg Curry 🥦", dinner: "Light Soup 🥣 + Salad 🥗" },
+        Monday: { breakfast: "Egg whites 🥚 + Fruits 🍎", lunch: "Sprouts 🥗 + Veg 🥦", dinner: "Clear Soup 🥣" },
+        Tuesday: { breakfast: "Upma 🥣 + Veggies 🥕", lunch: "Dal 🍲 + Salad 🥗", dinner: "Buttermilk 🥛 + Fruit 🍇" },
+        Wednesday: { breakfast: "Sprouts 🥗 + Tea 🍵", lunch: "Brown Rice 🍚 + Veg Curry 🥦", dinner: "Mixed Veg Soup 🥣" },
+        Thursday: { breakfast: "Smoothie 🥤", lunch: "Salad 🥗 + Lentils 🍲", dinner: "Vegetable Soup 🥣" },
+        Friday: { breakfast: "Idli 🥟", lunch: "Sambar 🍲 + Rice 🍚", dinner: "Fruits 🍎 + Salad 🥗" },
+        Saturday: { breakfast: "Oats 🥣 + Fruits 🍌", lunch: "Brown Rice 🍚 + Veg Curry 🥦", dinner: "Salad 🥗" }
+    },
+    gain: {
+        Sunday: { breakfast: "Milk 🥛 + Banana 🍌", lunch: "Rice 🍚 + Chicken 🍗 + Dal 🍲", dinner: "Pasta 🍝 + Dry fruits 🥜" },
+        Monday: { breakfast: "Eggs 🥚 + Toast 🍞", lunch: "Rice 🍚 + Chicken 🍗", dinner: "Paneer Curry 🥘 + Chapati 🫓" },
+        Tuesday: { breakfast: "Milk 🥛 + Nuts 🥜", lunch: "Paneer 🥘 + Rice 🍚", dinner: "Dal 🍲 + Chapati 🫓" },
+        Wednesday: { breakfast: "Milkshake 🥤 + Banana 🍌", lunch: "Rice 🍚 + Chicken Curry 🍗", dinner: "Paneer 🥘 + Chapati 🫓" },
+        Thursday: { breakfast: "Eggs 🥚 + Milk 🥛", lunch: "Rice 🍚 + Ghee 🥄 + Dal 🍲", dinner: "Chicken 🍗 + Chapati 🫓" },
+        Friday: { breakfast: "Banana 🍌 + Milk 🥛", lunch: "Rice 🍚 + Chicken 🍗", dinner: "Paneer 🥘 + Rice 🍚" },
+        Saturday: { breakfast: "Toast 🍞 + Dry Fruits 🥜", lunch: "Pasta 🍝 + Chicken 🍗", dinner: "Milk 🥛 + Nuts 🥜" }
+    },
+    maintain: {
+        Sunday: { breakfast: "Balanced Cereal 🥣", lunch: "Rice 🍚 + Veg 🥦", dinner: "Light dinner 🍲 + Fruits 🍎" },
+        Monday: { breakfast: "Idli 🥟", lunch: "Dal 🍲 + Rice 🍚", dinner: "Salad 🥗 + Chapati 🫓" },
+        Tuesday: { breakfast: "Chapati 🫓 + Curry 🥘", lunch: "Rice 🍚 + Dal 🍲", dinner: "Fruits 🍎 + Veg 🥦" },
+        Wednesday: { breakfast: "Oats 🥣 + Milk 🥛", lunch: "Rice 🍚 + Dal 🍲", dinner: "Veggie Soup 🥣" },
+        Thursday: { breakfast: "Fruits 🍎 + Toast 🍞", lunch: "Rice 🍚 + Veg 🥦", dinner: "Soup 🥣" },
+        Friday: { breakfast: "Chapati 🫓 + Paneer 🥘", lunch: "Rice 🍚 + Dal 🍲", dinner: "Salad 🥗" },
+        Saturday: { breakfast: "Light Breakfast 🥣", lunch: "Rice 🍚 + Veg 🥦", dinner: "Fruits 🍎 + Veg 🥦" }
+    }
+};
 
-const diets = [
-"Sunday 🍎<br>Breakfast: Oats<br>Lunch: Brown Rice & Dal<br>Dinner: Salad",
+function showDietPlan() {
+    const goal = document.getElementById("goal").value;
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const todayName = days[new Date().getDay()];
+    const plan = dietPlans[goal][todayName];
 
-"Monday 🥗<br>Breakfast: Idli<br>Lunch: Veg Curry & Roti<br>Dinner: Soup",
-
-"Tuesday 🍌<br>Breakfast: Banana Smoothie<br>Lunch: Rice & Chicken<br>Dinner: Fruits",
-
-"Wednesday 🥑<br>Breakfast: Poha<br>Lunch: Dal & Rice<br>Dinner: Vegetable Salad",
-
-"Thursday 🍊<br>Breakfast: Upma<br>Lunch: Chapati & Curry<br>Dinner: Soup",
-
-"Friday 🍇<br>Breakfast: Sprouts<br>Lunch: Rice & Fish<br>Dinner: Fruits",
-
-"Saturday 🥛<br>Breakfast: Milk & Nuts<br>Lunch: Veg Biryani<br>Dinner: Salad"
-];
-
-const today = new Date().getDay();
-
-document.getElementById("dietPlan").innerHTML = diets[today];
-
+    document.getElementById("dietPlan").innerHTML = `
+        <h3>${goal.toUpperCase()} PLAN - ${todayName}</h3>
+        <p><strong>Breakfast:</strong> ${plan.breakfast}</p>
+        <p><strong>Lunch:</strong> ${plan.lunch}</p>
+        <p><strong>Dinner:</strong> ${plan.dinner}</p>
+    `;
+}
 </script>
 
 </body>

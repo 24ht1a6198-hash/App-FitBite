@@ -6,32 +6,34 @@
 </head>
 <body>
 
-<div class="profile-container">
-    <h1>Complete Your Profile</h1>
+<form id="profileForm">
+    <input type="text" name="name" ... >
+    <input type="number" name="age" ... >
+    <input type="text" name="goal" ... >
+    <button type="submit">Save</button>
+</form>
 
-    <div class="profile-card">
-        <input type="text" placeholder="Enter Name"><br><br>
+    <script>
+document.getElementById('profileForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); // Stop page refresh
 
-        <input type="email" placeholder="Enter Email"><br><br>
+    // Collect data from the form
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
 
-        <input type="tel" placeholder="Enter Phone"><br><br>
+        const response = await fetch("http://localhost:5000/user", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
 
-        <input type="number" placeholder="Height (cm)"><br><br>
-
-        <input type="number" placeholder="Weight (kg)"><br><br>
-
-        <select>
-            <option>Select Goal</option>
-            <option>Weight Loss</option>
-            <option>Weight Gain</option>
-            <option>Stay Fit</option>
-        </select>
-
-        <br><br>
-
-        <button>Save Profile</button>
-    </div>
-</div>
+        const result = await response.json();
+        alert(result.message); // Should say "User saved"
+    
+});
+</script>
 
 </body>
 </html>

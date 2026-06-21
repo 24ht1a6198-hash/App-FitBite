@@ -15,21 +15,38 @@
     <h1>My Profile</h1>
 
     <div class="profile-card">
-        <p><strong>Name:</strong> user name</p>
-        <p><strong>Email:</strong> user@email.com</p>
-        <p><strong>Phone:</strong> xxxxxxxxxx</p>
-        <p><strong>Height:</strong> -- cm</p>
-        <p><strong>Weight:</strong> -- kg</p>
-        <p><strong>Goal:</strong> not set</p>
-        <p><strong>BMI:</strong> --</p>
-
-        <a href="edit-profile.html">
-    <button>Edit Profile</button>
-</a>
-
-    </div>
-
+    <p><strong>Name:</strong> <span id="userName"></span></p>
+    <p><strong>Email:</strong> <span id="userEmail"></span></p>
+    <p><strong>Height:</strong> <span id="userHeight"></span> cm</p>
+    <p><strong>Weight:</strong> <span id="userWeight"></span> kg</p>
+    <p><strong>Goal:</strong> <span id="userGoal"></span></p>
+    <p><strong>BMI:</strong> <span id="userBMI"></span></p>
 </div>
 
+    <button onclick="window.location.href='edit-profile.html'">Edit Profile</button>
+
 </body>
+<div id="profile"></div>
+<script>
+async function loadProfile() {
+    try {
+        const response = await fetch("http://localhost:5000/users");
+        const data = await response.json();
+        console.log("Data received by browser:", data); // Check F12 Console for this
+
+        if (data.length > 0) {
+            const user = data[data.length - 1]; // Takes the latest entry
+            document.getElementById("profile").innerHTML = `
+                <p>Name: ${user.name}</p>
+                <p>Age: ${user.age}</p>
+                <p>Goal: ${user.goal}</p>
+            `;
+        }
+    } catch (err) {
+        console.error("Error fetching profile:", err);
+    }
+}
+loadProfile();
+</script>
+
 </html>
